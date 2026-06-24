@@ -1,0 +1,39 @@
+# ---- Core API ----
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+python-dotenv==1.0.1
+python-multipart==0.0.20
+httpx==0.28.1
+websockets==14.1
+
+# ---- Persistence ----
+SQLAlchemy==2.0.36
+
+# ---- Orchestration / Agents ----
+crewai==0.95.0
+metagpt==0.8.1
+
+# ---- LLM providers ----
+anthropic==0.42.0
+google-generativeai==0.8.3
+openai==1.59.6
+
+# ---- LangChain (loaders, splitters, embeddings) ----
+langchain==0.3.13
+langchain-community==0.3.13
+langchain-text-splitters==0.3.4
+langchain-anthropic==0.3.1
+langchain-google-genai==2.0.7
+langchain-openai==0.2.14
+
+# ---- Observability ----
+langfuse==2.57.0
+
+# ---- Integrations ----
+PyGithub==2.5.0
+
+# ---- Documents / export ----
+pypdf==5.1.0
+docx2txt==0.8
+reportlab==4.2.5

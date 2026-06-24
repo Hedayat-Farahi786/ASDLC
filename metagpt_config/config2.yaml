@@ -1,0 +1,25 @@
+# MetaGPT configuration.
+#
+# MetaGPT is used ONLY for structured artifact generation (PRD, system design,
+# implementation plans). It is pointed at the SAME LLM backend as the rest of the
+# platform so every call is observable through the LLMProvider/LangFuse path.
+#
+# The values below use environment-variable interpolation. Set the matching keys
+# in your .env. For Claude/Gemini you may front them with an OpenAI-compatible
+# proxy (e.g. LiteLLM); for local runs point base_url at Ollama.
+
+llm:
+  # api_type options: "openai" (OpenAI-compatible, incl. Ollama/LiteLLM),
+  # "anthropic", or "google".
+  api_type: "openai"
+  base_url: "${OPENAI_COMPATIBLE_BASE_URL:-http://localhost:11434/v1}"
+  api_key: "${OPENAI_COMPATIBLE_API_KEY:-ollama}"
+  model: "${METAGPT_MODEL:-qwen2.5-coder}"
+  temperature: 0.2
+  max_token: 4096
+
+# Keep MetaGPT lightweight — we only consume its document outputs.
+repair_llm_output: true
+
+workspace:
+  path: "./metagpt_workspace"
